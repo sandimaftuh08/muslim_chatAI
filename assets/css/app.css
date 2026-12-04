@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/muslim_chat/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/muslim_chat_web";
+@source "../../_build/dev/phoenix-colocated/muslim_chat/*/";
+
+@plugin "../vendor/heroicons";
+
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* ============================================================
+   MUSLIM CHAT — ISLAMIC MODERN GREEN DESIGN TOKENS
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --mc-bg: #082D23;            /* Forest Green */
+  --mc-sidebar: #064E3B;       /* Deep Green */
+  --mc-surface: #102A21;       /* Dark Surface */
+  --mc-surface-2: #17382D;     /* Secondary Surface */
+  --mc-primary: #087A50;       /* Emerald Green */
+  --mc-primary-hover: #0C9B66; /* Lighter Emerald */
+  --mc-mint: #A7F3D0;          /* Mint Green */
+  --mc-gold: #C5A35B;          /* Islamic Gold */
+  --mc-text: #F8FAF8;          /* Soft White */
+  --mc-text-muted: #B8D4C8;    /* Soft contrast mint-gray */
+  --mc-border: rgba(167, 243, 208, 0.14);
+  --mc-border-strong: rgba(167, 243, 208, 0.28);
+  --mc-danger-bg: rgba(185, 28, 28, 0.18);
+  --mc-danger-text: #FCA5A5;
+  --mc-success-bg: rgba(8, 122, 80, 0.25);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --mc-bg: #F3F8F5;            /* Soft Green-White */
+  --mc-sidebar: #E3F1EA;       /* Light Deep Mint */
+  --mc-surface: #FFFFFF;       /* Crisp Card Surface */
+  --mc-surface-2: #EBF5F0;     /* Soft Secondary Green */
+  --mc-primary: #087A50;       /* Emerald Green */
+  --mc-primary-hover: #066341; /* Rich Emerald Hover */
+  --mc-mint: #064E3B;          /* Deep Green for active icons on light */
+  --mc-gold: #9A7832;          /* Deep Islamic Gold */
+  --mc-text: #082D23;          /* Forest Green Text */
+  --mc-text-muted: #3A5D50;    /* Contrast Muted Green */
+  --mc-border: rgba(6, 78, 59, 0.14);
+  --mc-border-strong: rgba(6, 78, 59, 0.28);
+  --mc-danger-bg: rgba(220, 38, 38, 0.10);
+  --mc-danger-text: #991B1B;
+  --mc-success-bg: rgba(8, 122, 80, 0.12);
+}
+
+html,
+body {
+  background-color: var(--mc-bg);
+  color: var(--mc-text);
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografi Teks Arab RTL yang nyaman dibaca */
+.mc-arabic {
+  font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", "Tahoma", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.15;
+  letter-spacing: 0;
+}
+
+/* Custom utility classes menggunakan design tokens (tanpa @apply) */
+.mc-bg { background-color: var(--mc-bg); }
+.mc-sidebar { background-color: var(--mc-sidebar); }
+.mc-surface { background-color: var(--mc-surface); }
+.mc-surface-2 { background-color: var(--mc-surface-2); }
+.mc-text { color: var(--mc-text); }
+.mc-text-muted { color: var(--mc-text-muted); }
+.mc-mint { color: var(--mc-mint); }
+.mc-gold { color: var(--mc-gold); }
+.mc-border { border-color: var(--mc-border); }
+.mc-border-strong { border-color: var(--mc-border-strong); }
+
+.mc-btn-primary {
+  background-color: var(--mc-primary);
+  color: #F8FAF8;
+  transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+.mc-btn-primary:hover:not(:disabled) {
+  background-color: var(--mc-primary-hover);
+}
+.mc-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Markdown Styling */
+.mc-prose {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--mc-text);
+}
+.mc-prose .mc-md-p {
+  margin-bottom: 0.75rem;
+}
+.mc-prose .mc-md-p:last-child {
+  margin-bottom: 0;
+}
+.mc-prose .mc-md-heading {
+  font-weight: 700;
+  color: var(--mc-mint);
+  margin-top: 1rem;
+  margin-bottom: 0.45rem;
+}
+.mc-prose .mc-md-ul,
+.mc-prose .mc-md-ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+}
+.mc-prose .mc-md-ul { list-style-type: disc; }
+.mc-prose .mc-md-ol { list-style-type: decimal; }
+.mc-prose li { margin-bottom: 0.3rem; }
+.mc-prose .mc-md-quote {
+  border-left: 3px solid var(--mc-gold);
+  background-color: var(--mc-surface-2);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  margin: 0.75rem 0;
+}
+.mc-prose .mc-md-pre {
+  background-color: #051B15;
+  color: #E2F3EC;
+  border: 1px solid var(--mc-border);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  margin: 0.75rem 0;
+}
+.mc-prose .mc-md-code {
+  background-color: var(--mc-surface-2);
+  border: 1px solid var(--mc-border);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+}
+.mc-prose .mc-md-link {
+  color: var(--mc-mint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mc-prose .mc-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.mc-prose .mc-md-table th,
+.mc-prose .mc-md-table td {
+  border: 1px solid var(--mc-border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.mc-prose .mc-md-table th {
+  background-color: var(--mc-surface-2);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 243, 208, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 243, 208, 0.38);
+}

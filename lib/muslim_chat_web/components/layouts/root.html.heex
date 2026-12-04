@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta
+      name="description"
+      content="MUSLIM CHAT — Your Intelligent Islamic Assistant. Asisten AI untuk mempelajari Al-Qur'an, hadis, tafsir, fikih, doa, dan dzikir dengan referensi terverifikasi."
+    />
+    <.live_title default="MUSLIM CHAT" suffix=" · Your Intelligent Islamic Assistant" phx-no-format>{assigns[:page_title]}</.live_title>
+    <link rel="icon" type="image/svg+xml" href={~p"/favicon.svg"} />
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+    <script>
+      (() => {
+        const setTheme = (theme) => {
+          const resolved = theme === "light" ? "light" : "dark";
+          localStorage.setItem("phx:theme", resolved);
+          document.documentElement.setAttribute("data-theme", resolved);
+        };
+        setTheme(localStorage.getItem("phx:theme") || "dark");
+        window.addEventListener("storage", (e) => {
+          if (e.key === "phx:theme") setTheme(e.newValue || "dark");
+        });
+        window.addEventListener("phx:set-theme", (e) => {
+          const target = e.target.closest("[data-phx-theme]");
+          if (target) setTheme(target.dataset.phxTheme);
+        });
+      })();
+    </script>
+  </head>
+  <body class="mc-bg mc-text min-h-screen antialiased selection:bg-[#087A50] selection:text-[#F8FAF8]">
+    {@inner_content}
+  </body>
+</html>

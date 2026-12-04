@@ -1,0 +1,238 @@
+<Layouts.app flash={@flash} current_scope={@current_scope} full_width={true}>
+  <%!-- Hero Section --%>
+  <section class="relative overflow-hidden border-b mc-border">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#C5A35B]/35 bg-[#C5A35B]/10 px-3.5 py-1.5 text-xs font-semibold mc-gold">
+            <.icon name="hero-sparkles" class="size-4" />
+            <span>YOUR INTELLIGENT ISLAMIC ASSISTANT</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mc-text">
+            Belajar Islam Lebih Mudah dengan
+            <span class="text-[#A7F3D0] [.mc-light_&]:text-[#087A50]">Kecerdasan Buatan.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg mc-text-muted leading-relaxed max-w-xl">
+            Temukan jawaban seputar Al-Qur'an, hadis, tafsir, fikih, doa, dzikir, dan ilmu Islam dalam satu tempat—dengan referensi terverifikasi yang dapat diperiksa langsung.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <.link
+              navigate={~p"/chat"}
+              id="hero-start-chat-btn"
+              class="mc-btn-primary px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2 shadow-md"
+            >
+              <.icon name="hero-chat-bubble-left-right" class="size-5" />
+              <span>Mulai Bertanya</span>
+            </.link>
+
+            <a
+              href="#fitur"
+              id="hero-learn-features-btn"
+              class="mc-surface-2 mc-text border mc-border hover:border-[var(--mc-border-strong)] px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition"
+            >
+              <span>Pelajari Fitur</span>
+              <.icon name="hero-arrow-down" class="size-4" />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t mc-border max-w-md">
+            <div>
+              <p class="text-xl sm:text-2xl font-bold mc-mint">114</p>
+              <p class="text-xs mc-text-muted">Direktori Surah Al-Qur'an</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold mc-mint">RAG</p>
+              <p class="text-xs mc-text-muted">Pencarian Sumber Terverifikasi</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold mc-gold">4 Mazhab</p>
+              <p class="text-xs mc-text-muted">Penjelasan Fikih Objektif</p>
+            </div>
+          </div>
+        </div>
+
+        <%!-- Preview Tampilan AI Chat --%>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border mc-border-strong mc-surface shadow-2xl overflow-hidden">
+            <div class="mc-sidebar px-4 py-3 border-b mc-border flex items-center justify-between">
+              <.brand_logo size="sm" />
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#087A50]/35 mc-mint border border-[#A7F3D0]/25">
+                Preview AI Chat
+              </span>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="flex justify-end">
+                <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#087A50] text-white px-4 py-3 text-sm shadow-xs">
+                  Apa makna inti Surah Al-Ikhlas dan bagaimana dalilnya?
+                </div>
+              </div>
+
+              <div class="rounded-2xl rounded-tl-sm mc-surface-2 border mc-border p-4 space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold mc-mint uppercase tracking-wider">MUSLIM CHAT</span>
+                  <span class="text-[11px] mc-gold font-medium">Sumber Terverifikasi</span>
+                </div>
+
+                <p class="mc-text leading-relaxed">
+                  <strong>Jawaban:</strong> Surah Al-Ikhlas menegaskan kemurnian tauhid (mengesakan Allah SWT) sebagai Dzat Yang Maha Esa, tempat bergantung seluruh makhluk, tidak beranak dan tidak diperanakkan, serta tidak ada sesuatu pun yang setara dengan-Nya.
+                </p>
+
+                <div class="rounded-xl border mc-border mc-surface p-3.5 space-y-2">
+                  <p class="text-xs font-semibold mc-gold">Dalil Al-Qur'an — QS. Al-Ikhlas (112): 1</p>
+                  <p class="mc-arabic text-xl text-right mc-text" lang="ar" dir="rtl">
+                    قُلْ هُوَ اللَّهُ أَحَدٌ
+                  </p>
+                  <p class="text-xs mc-text-muted italic">
+                    "Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa."
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1 text-[11px] mc-text-muted">
+                  <span class="px-2.5 py-1 rounded-full mc-surface border mc-border">
+                    Referensi: QS. Al-Ikhlas [112]
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full mc-surface border mc-border">
+                    Status: Terverifikasi
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%!-- Keunggulan Aplikasi --%>
+  <section id="fitur" class="py-16 border-b mc-border">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest mc-gold mb-2">Keunggulan Utama</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mc-text">
+          Dirancang untuk Keakuratan Dalil & Kenyamanan Belajar
+        </h2>
+        <p class="mt-2 text-sm sm:text-base mc-text-muted">
+          Setiap respons AI didukung pencarian PostgreSQL Full-Text Search (RAG) agar rujukan ayat, hadis, tafsir, dan pendapat ulama dapat ditelusuri.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-shield-check" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Anti-Halusinasi Referensi</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Backend memvalidasi ID dokumen referensi sebelum ditampilkan. Referensi yang tidak terverifikasi di database akan ditolak secara otomatis.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-book-open" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Al-Qur'an, Hadis & Tafsir</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Dilengkapi halaman khusus 114 surah Al-Qur'an, kumpulan kitab hadis beserta derajat dan penilainya, perbandingan tafsir, serta bookmark ayat.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-scale" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Fikih Objektif 4 Mazhab</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Menjelaskan perbedaan pendapat ulama Hanafi, Maliki, Syafi'i, dan Hanbali secara adil dan santun tanpa mencampuradukkan pendapat.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-sparkles" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Teks Arab RTL Nyaman Dibaca</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Seluruh ayat Al-Qur'an, matan hadis, dan doa menggunakan tipografi Arab RTL yang lega, lengkap dengan transliterasi dan terjemahan Indonesia.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-chat-bubble-left-right" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Histori & Pencarian Chat</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Simpan percakapan ke PostgreSQL, ubah judul, cari riwayat pertanyaan, salin jawaban sekali klik, dan beri penilaian like/dislike.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border mc-border mc-surface p-6 space-y-3 hover:border-[var(--mc-border-strong)] transition">
+          <div class="size-10 rounded-xl bg-[#087A50]/25 border border-[#A7F3D0]/20 flex items-center justify-center mc-mint">
+            <.icon name="hero-lock-closed" class="size-5" />
+          </div>
+          <h3 class="text-base font-bold mc-text">Kurasi Knowledge Base Admin</h3>
+          <p class="text-sm mc-text-muted leading-relaxed">
+            Mendukung import JSON/CSV dengan status verifikasi (<em>Belum Diverifikasi</em>, <em>Terverifikasi</em>, <em>Ditolak</em>) dan audit log penuh.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%!-- Sumber Pengetahuan Islam --%>
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border mc-border mc-surface p-6 sm:p-8 lg:p-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest mc-gold mb-1.5">
+              Transparansi Sumber Pengetahuan
+            </p>
+            <h2 class="text-2xl font-bold mc-text">
+              Cakupan Referensi & Status Knowledge Base
+            </h2>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full mc-surface-2 border mc-border mc-mint font-medium w-fit">
+            Sumber Terverifikasi Aktif: {@stats.verified_sources}
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <.link navigate={~p"/quran"} class="rounded-xl border mc-border mc-surface-2 p-4 hover:border-[var(--mc-border-strong)] transition">
+            <p class="text-sm font-bold mc-text">Al-Qur'an Al-Karim</p>
+            <p class="text-xs mc-text-muted mt-1">114 Surah, Terjemahan Kemenag RI, dan Tafsir terkait</p>
+          </.link>
+          <.link navigate={~p"/hadis"} class="rounded-xl border mc-border mc-surface-2 p-4 hover:border-[var(--mc-border-strong)] transition">
+            <p class="text-sm font-bold mc-text">Kitab-Kitab Hadis</p>
+            <p class="text-xs mc-text-muted mt-1">Bukhari, Muslim, Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah, Malik, Ahmad</p>
+          </.link>
+          <.link navigate={~p"/tafsir"} class="rounded-xl border mc-border mc-surface-2 p-4 hover:border-[var(--mc-border-strong)] transition">
+            <p class="text-sm font-bold mc-text">Kitab Tafsir</p>
+            <p class="text-xs mc-text-muted mt-1">Ibnu Katsir, Ath-Thabari, Al-Qurthubi, Al-Misbah, Kemenag RI</p>
+          </.link>
+          <.link navigate={~p"/doa"} class="rounded-xl border mc-border mc-surface-2 p-4 hover:border-[var(--mc-border-strong)] transition">
+            <p class="text-sm font-bold mc-text">Doa, Dzikir & Fikih</p>
+            <p class="text-xs mc-text-muted mt-1">Doa harian, dzikir pagi/petang, panduan ibadah & 4 mazhab</p>
+          </.link>
+        </div>
+
+        <p class="text-xs mc-text-muted leading-relaxed">
+          Catatan: Hanya sumber dengan status <strong>Terverifikasi</strong> di database yang digunakan sebagai referensi produksi oleh sistem RAG. Dataset lengkap dapat diimpor melalui panel Admin dengan pencatatan edisi dan lisensi yang jelas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%!-- Footer --%>
+  <footer class="border-t mc-border mc-sidebar/50 py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs mc-text-muted">
+      <.brand_logo size="sm" show_tagline={true} />
+      <p>Dibangun dengan Elixir, Phoenix LiveView, PostgreSQL & Google Gemini API.</p>
+    </div>
+  </footer>
+</Layouts.app>
