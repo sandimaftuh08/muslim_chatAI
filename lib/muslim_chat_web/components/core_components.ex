@@ -85,7 +85,11 @@ defmodule MuslimChatWeb.CoreComponents do
           <p :if={@title} class="font-semibold mb-0.5">{@title}</p>
           <p class="break-words">{msg}</p>
         </div>
-        <button type="button" class="opacity-70 hover:opacity-100 cursor-pointer" aria-label={gettext("close")}>
+        <button
+          type="button"
+          class="opacity-70 hover:opacity-100 cursor-pointer"
+          aria-label={gettext("close")}
+        >
           <.icon name="hero-x-mark" class="size-4" />
         </button>
       </div>
@@ -96,7 +100,9 @@ defmodule MuslimChatWeb.CoreComponents do
   @doc """
   Renders a button with navigation support.
   """
-  attr :rest, :global, include: ~w(href navigate patch method download name value disabled form)
+  attr :rest, :global,
+    include: ~w(href navigate patch method download name value disabled form type)
+
   attr :class, :any, default: nil
   attr :variant, :string, default: "primary", values: ~w(primary secondary ghost danger)
   slot :inner_block, required: true
@@ -212,7 +218,10 @@ defmodule MuslimChatWeb.CoreComponents do
     ~H"""
     <div class="mb-3">
       <label for={@id} class="block">
-        <span :if={@label} class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5">
+        <span
+          :if={@label}
+          class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5"
+        >
           {@label}
         </span>
         <select
@@ -239,7 +248,10 @@ defmodule MuslimChatWeb.CoreComponents do
     ~H"""
     <div class="mb-3">
       <label for={@id} class="block">
-        <span :if={@label} class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5">
+        <span
+          :if={@label}
+          class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5"
+        >
           {@label}
         </span>
         <textarea
@@ -262,7 +274,10 @@ defmodule MuslimChatWeb.CoreComponents do
     ~H"""
     <div class="mb-3">
       <label for={@id} class="block">
-        <span :if={@label} class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5">
+        <span
+          :if={@label}
+          class="block text-xs font-semibold uppercase tracking-wide mc-text-muted mb-1.5"
+        >
           {@label}
         </span>
         <input
@@ -352,7 +367,11 @@ defmodule MuslimChatWeb.CoreComponents do
           phx-update={is_struct(@rows, Phoenix.LiveView.LiveStream) && "stream"}
           class="divide-y divide-[var(--mc-border)]"
         >
-          <tr :for={row <- @rows} id={@row_id && @row_id.(row)} class="hover:bg-[var(--mc-surface-2)]/60">
+          <tr
+            :for={row <- @rows}
+            id={@row_id && @row_id.(row)}
+            class="hover:bg-[var(--mc-surface-2)]/60"
+          >
             <td
               :for={col <- @col}
               phx-click={@row_click && @row_click.(row)}

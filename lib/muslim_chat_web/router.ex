@@ -23,18 +23,8 @@ defmodule MuslimChatWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", MuslimChatWeb do
-  #   pipe_through :api
-  # end
-
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:muslim_chat, :dev_routes) do
-    # If you want to use the LiveDashboard in production, you should put
-    # it behind authentication and allow only admins to access it.
-    # If your application does not have an admins-only section yet,
-    # you can use Plug.BasicAuth to set up some basic authentication
-    # as long as you are also using SSL (which you should anyway).
     import Phoenix.LiveDashboard.Router
 
     scope "/dev" do
@@ -45,8 +35,7 @@ defmodule MuslimChatWeb.Router do
     end
   end
 
-  ## Authentication routes
-
+  ## Rute yang memerlukan pengguna terautentikasi
   scope "/", MuslimChatWeb do
     pipe_through [:browser, :require_authenticated_user]
 
@@ -59,11 +48,32 @@ defmodule MuslimChatWeb.Router do
     post "/users/update-password", UserSessionController, :update_password
   end
 
+  ## Rute khusus Admin (role == "admin")
+  scope "/", MuslimChatWeb do
+    pipe_through [:browser, :require_authenticated_user, :require_admin_user]
+
+    live_session :require_admin_user,
+      on_mount: [{MuslimChatWeb.UserAuth, :require_admin}] do
+      live "/admin", AdminLive, :index
+    end
+  end
+
+  ## Rute publik & opsional login (memanfaatkan :current_scope bila sudah masuk)
   scope "/", MuslimChatWeb do
     pipe_through [:browser]
 
     live_session :current_user,
       on_mount: [{MuslimChatWeb.UserAuth, :mount_current_scope}] do
+      live "/chat", ChatLive, :index
+      live "/chat/:id", ChatLive, :show
+      live "/quran", QuranLive, :index
+      live "/quran/:surah_number", QuranLive, :show
+      live "/hadis", HadithLive, :index
+      live "/hadis/:id", HadithLive, :show
+      live "/tafsir", TafsirLive, :index
+      live "/doa", DuasLive, :index
+      live "/ibadah", IbadahLive, :index
+
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
       live "/users/log-in/:token", UserLive.Confirmation, :new

@@ -1,0 +1,25 @@
+{
+  "source": {
+    "source_name": "Template Dataset Contoh Muslim Chat",
+    "source_type": "hadith",
+    "author": "Nama Penyusun / Kitab Asli",
+    "publisher": "Nama Penerbit",
+    "edition": "Edisi & Penomoran Resmi",
+    "source_url": "https://example.org/dataset-terverifikasi",
+    "license_information": "Cantumkan lisensi resmi dataset di sini"
+  },
+  "documents": [
+    {
+      "category": "hadith",
+      "title": "Contoh Entri Hadis (Ganti dengan Dataset Asli)",
+      "content_arabic": "النص العربي للحديث",
+      "transliteration": "",
+      "translation_id": "Terjemahan hadis berbahasa Indonesia yang akurat dari kitab sumber.",
+      "reference_number": "1",
+      "chapter": "Bab Pembahasan",
+      "narrator": "Nama Sahabat Perawi",
+      "hadith_grade": "Sahih / Hasan / Dhaif",
+      "grading_scholar": "Nama Ulama Penilai"
+    }
+  ]
+}

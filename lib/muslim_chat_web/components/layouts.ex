@@ -24,22 +24,40 @@ defmodule MuslimChatWeb.Layouts do
           </.link>
 
           <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-            <.link navigate={~p"/chat"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/chat"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               AI Chat
             </.link>
-            <.link navigate={~p"/quran"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/quran"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               Al-Qur'an
             </.link>
-            <.link navigate={~p"/hadis"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/hadis"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               Hadis
             </.link>
-            <.link navigate={~p"/tafsir"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/tafsir"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               Tafsir
             </.link>
-            <.link navigate={~p"/doa"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/doa"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               Doa & Dzikir
             </.link>
-            <.link navigate={~p"/ibadah"} class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition">
+            <.link
+              navigate={~p"/ibadah"}
+              class="px-3 py-2 rounded-lg mc-text-muted hover:mc-text hover:bg-[var(--mc-surface-2)] transition"
+            >
               Panduan Ibadah
             </.link>
           </nav>
@@ -53,8 +71,7 @@ defmodule MuslimChatWeb.Layouts do
                 navigate={~p"/admin"}
                 class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#C5A35B]/40 text-[#C5A35B] hover:bg-[#C5A35B]/10 transition"
               >
-                <.icon name="hero-shield-check" class="size-4" />
-                Admin
+                <.icon name="hero-shield-check" class="size-4" /> Admin
               </.link>
               <.link
                 navigate={~p"/users/settings"}
@@ -174,7 +191,10 @@ defmodule MuslimChatWeb.Layouts do
           <%= if @active_nav == :chat && @current_scope && @current_scope.user do %>
             <form phx-change="search_conversations" id="sidebar-search-chat-form">
               <div class="relative">
-                <.icon name="hero-magnifying-glass" class="size-4 mc-text-muted absolute left-3 top-2.5" />
+                <.icon
+                  name="hero-magnifying-glass"
+                  class="size-4 mc-text-muted absolute left-3 top-2.5"
+                />
                 <input
                   type="search"
                   name="q"
@@ -270,7 +290,10 @@ defmodule MuslimChatWeb.Layouts do
               <% else %>
                 <div class="mx-1 rounded-xl border mc-border bg-black/15 p-3 text-xs mc-text-muted space-y-2">
                   <p>Mode percobaan tanpa akun aktif. Masuk untuk menyimpan histori permanen.</p>
-                  <.link navigate={~p"/users/log-in"} class="inline-flex items-center gap-1 mc-mint font-semibold hover:underline">
+                  <.link
+                    navigate={~p"/users/log-in"}
+                    class="inline-flex items-center gap-1 mc-mint font-semibold hover:underline"
+                  >
                     Masuk / Daftar <.icon name="hero-arrow-right" class="size-3" />
                   </.link>
                 </div>
@@ -327,7 +350,8 @@ defmodule MuslimChatWeb.Layouts do
             <div class="flex items-center justify-between gap-2 rounded-xl bg-black/15 border mc-border px-3 py-2">
               <.link navigate={~p"/users/settings"} class="flex items-center gap-2 min-w-0">
                 <div class="size-8 rounded-full bg-[#087A50] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                  {String.first(@current_scope.user.name || @current_scope.user.email) |> String.upcase()}
+                  {String.first(@current_scope.user.name || @current_scope.user.email)
+                  |> String.upcase()}
                 </div>
                 <div class="min-w-0">
                   <p class="text-xs font-semibold mc-text truncate">
@@ -381,8 +405,7 @@ defmodule MuslimChatWeb.Layouts do
 
           <div class="flex items-center gap-2">
             <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border border-[#C5A35B]/35 bg-[#C5A35B]/10 mc-gold font-medium">
-              <.icon name="hero-shield-check" class="size-3.5" />
-              Referensi Terverifikasi
+              <.icon name="hero-shield-check" class="size-3.5" /> Referensi Terverifikasi
             </span>
           </div>
         </header>

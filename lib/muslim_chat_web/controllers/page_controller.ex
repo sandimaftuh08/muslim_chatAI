@@ -9,6 +9,6 @@ defmodule MuslimChatWeb.PageController do
       category_counts: Knowledge.count_verified_documents_by_category()
     }
 
-    render(conn, :home, stats: stats, page_title: "MUSLIM CHAT — Your Intelligent Islamic Assistant")
+    render(conn, :home, stats: stats, page_title: "MUSLIM CHAT")
   end
 end

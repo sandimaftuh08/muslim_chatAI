@@ -67,7 +67,10 @@ defmodule MuslimChatWeb.ChatLive do
              |> assign(:active_conversation, conv)
              |> assign(:page_title, conv.title)
              |> assign(:editing_title?, false)
-             |> assign(:title_form, to_form(Conversations.change_conversation(conv), as: "conversation"))
+             |> assign(
+               :title_form,
+               to_form(Conversations.change_conversation(conv), as: "conversation")
+             )
              |> assign(:user_ratings, ratings)
              |> assign(:has_messages?, messages != [])
              |> assign(:error_banner, nil)
@@ -84,7 +87,10 @@ defmodule MuslimChatWeb.ChatLive do
       |> assign(:active_conversation, nil)
       |> assign(:page_title, "Percakapan Baru")
       |> assign(:editing_title?, false)
-      |> assign(:has_messages?, socket.assigns.guest_messages != [] and is_nil(current_user(socket)))
+      |> assign(
+        :has_messages?,
+        socket.assigns.guest_messages != [] and is_nil(current_user(socket))
+      )
       |> assign(:error_banner, nil)
       |> assign(:question_input, prefill)
 
@@ -139,7 +145,8 @@ defmodule MuslimChatWeb.ChatLive do
         {:noreply, socket}
 
       trimmed == "" ->
-        {:noreply, assign(socket, :error_banner, "Silakan tulis pertanyaan keislaman Anda terlebih dahulu.")}
+        {:noreply,
+         assign(socket, :error_banner, "Silakan tulis pertanyaan keislaman Anda terlebih dahulu.")}
 
       true ->
         scope = socket.assigns[:current_scope]
@@ -255,7 +262,10 @@ defmodule MuslimChatWeb.ChatLive do
         |> assign(:page_title, result.conversation.title)
         |> assign(:conversations, conversations)
         |> assign(:user_ratings, ratings)
-        |> assign(:title_form, to_form(Conversations.change_conversation(result.conversation), as: "conversation"))
+        |> assign(
+          :title_form,
+          to_form(Conversations.change_conversation(result.conversation), as: "conversation")
+        )
         |> assign(:has_messages?, messages != [])
         |> stream(:messages, messages, reset: true)
       else
@@ -297,7 +307,10 @@ defmodule MuslimChatWeb.ChatLive do
     {:noreply,
      socket
      |> assign(:loading, false)
-     |> assign(:error_banner, "Proses AI terhenti tak terduga. Silakan kirim ulang pertanyaan Anda.")}
+     |> assign(
+       :error_banner,
+       "Proses AI terhenti tak terduga. Silakan kirim ulang pertanyaan Anda."
+     )}
   end
 
   @impl true
@@ -412,7 +425,10 @@ defmodule MuslimChatWeb.ChatLive do
                     class="text-left rounded-xl border mc-border mc-surface-2 hover:border-[#A7F3D0]/45 px-4 py-3 text-sm mc-text flex items-center justify-between gap-2 transition cursor-pointer group"
                   >
                     <span>{q}</span>
-                    <.icon name="hero-arrow-up-right" class="size-4 mc-mint opacity-60 group-hover:opacity-100 shrink-0" />
+                    <.icon
+                      name="hero-arrow-up-right"
+                      class="size-4 mc-mint opacity-60 group-hover:opacity-100 shrink-0"
+                    />
                   </button>
                 </div>
               </div>
@@ -526,7 +542,12 @@ defmodule MuslimChatWeb.ChatLive do
                             Derajat: <span class="mc-mint font-medium">{ref["hadith_grade"]}</span>
                             <span :if={ref["grading_scholar"]}> ({ref["grading_scholar"]})</span>
                           </p>
-                          <p :if={ref["content_arabic"]} class="mc-arabic text-base mc-text pt-1" lang="ar" dir="rtl">
+                          <p
+                            :if={ref["content_arabic"]}
+                            class="mc-arabic text-base mc-text pt-1"
+                            lang="ar"
+                            dir="rtl"
+                          >
                             {ref["content_arabic"]}
                           </p>
                           <p :if={ref["translation_id"]} class="mc-text-muted italic line-clamp-3">

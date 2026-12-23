@@ -8,8 +8,8 @@ defmodule MuslimChatWeb.UserLive.RegistrationTest do
     test "renders registration page", %{conn: conn} do
       {:ok, _lv, html} = live(conn, ~p"/users/register")
 
-      assert html =~ "Register"
-      assert html =~ "Log in"
+      assert html =~ "Daftar Akun MUSLIM CHAT"
+      assert html =~ "Masuk sekarang"
     end
 
     test "redirects if already logged in", %{conn: conn} do
@@ -28,26 +28,33 @@ defmodule MuslimChatWeb.UserLive.RegistrationTest do
       result =
         lv
         |> element("#registration_form")
-        |> render_change(user: %{"email" => "with spaces"})
+        |> render_change(user: %{"name" => "A", "email" => "with spaces", "password" => "123"})
 
-      assert result =~ "Register"
+      assert result =~ "Daftar Akun MUSLIM CHAT"
       assert result =~ "must have the @ sign and no spaces"
     end
   end
 
   describe "register user" do
-    test "creates account but does not log in", %{conn: conn} do
+    test "creates account and redirects to login", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
       email = unique_user_email()
-      form = form(lv, "#registration_form", user: valid_user_attributes(email: email))
+
+      form =
+        form(lv, "#registration_form",
+          user: %{
+            "name" => "Ahmad Fauzan",
+            "email" => email,
+            "password" => valid_user_password()
+          }
+        )
 
       {:ok, _lv, html} =
         render_submit(form)
         |> follow_redirect(conn, ~p"/users/log-in")
 
-      assert html =~
-               ~r/An email was sent to .*, please access it to confirm your account/
+      assert html =~ "berhasil dibuat"
     end
 
     test "renders errors for duplicated email", %{conn: conn} do
@@ -58,7 +65,11 @@ defmodule MuslimChatWeb.UserLive.RegistrationTest do
       result =
         lv
         |> form("#registration_form",
-          user: %{"email" => user.email}
+          user: %{
+            "name" => "Pengguna Duplikat",
+            "email" => user.email,
+            "password" => valid_user_password()
+          }
         )
         |> render_submit()
 
@@ -67,16 +78,16 @@ defmodule MuslimChatWeb.UserLive.RegistrationTest do
   end
 
   describe "registration navigation" do
-    test "redirects to login page when the Log in button is clicked", %{conn: conn} do
+    test "redirects to login page when Masuk sekarang is clicked", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
       {:ok, _login_live, login_html} =
         lv
-        |> element("main a", "Log in")
+        |> element("main a", "Masuk sekarang")
         |> render_click()
         |> follow_redirect(conn, ~p"/users/log-in")
 
-      assert login_html =~ "Log in"
+      assert login_html =~ "Masuk ke MUSLIM CHAT"
     end
   end
 end

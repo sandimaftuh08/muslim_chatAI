@@ -7,57 +7,26 @@ defmodule MuslimChatWeb.UserLive.Login do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-sm space-y-4">
-        <div class="text-center">
+      <div class="mx-auto max-w-md rounded-2xl border mc-border mc-surface p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="text-center space-y-3">
+          <div class="flex justify-center">
+            <.brand_logo size="md" show_tagline={true} />
+          </div>
           <.header>
-            <p>Log in</p>
+            Masuk ke MUSLIM CHAT
             <:subtitle>
-              <%= if @current_scope do %>
-                You need to reauthenticate to perform sensitive actions on your account.
+              <%= if @current_scope && @current_scope.user do %>
+                Anda perlu autentikasi ulang untuk mengubah pengaturan sensitif akun.
               <% else %>
-                Don't have an account? <.link
+                Belum punya akun? <.link
                   navigate={~p"/users/register"}
-                  class="font-semibold text-brand hover:underline"
+                  class="font-semibold mc-mint hover:underline"
                   phx-no-format
-                >Sign up</.link> for an account now.
+                >Daftar akun baru</.link>
               <% end %>
             </:subtitle>
           </.header>
         </div>
-
-        <div :if={local_mail_adapter?()} class="alert alert-info">
-          <.icon name="hero-information-circle" class="size-6 shrink-0" />
-          <div>
-            <p>You are running the local mail adapter.</p>
-            <p>
-              To see sent emails, visit <.link href="/dev/mailbox" class="underline">the mailbox page</.link>.
-            </p>
-          </div>
-        </div>
-
-        <.form
-          :let={f}
-          for={@form}
-          id="login_form_magic"
-          action={~p"/users/log-in"}
-          phx-submit="submit_magic"
-        >
-          <.input
-            readonly={!!@current_scope}
-            field={f[:email]}
-            type="email"
-            label="Email"
-            autocomplete="username"
-            spellcheck="false"
-            required
-            phx-mounted={JS.focus()}
-          />
-          <.button class="btn btn-primary w-full">
-            Log in with email <span aria-hidden="true">→</span>
-          </.button>
-        </.form>
-
-        <div class="divider">or</div>
 
         <.form
           :let={f}
@@ -66,15 +35,17 @@ defmodule MuslimChatWeb.UserLive.Login do
           action={~p"/users/log-in"}
           phx-submit="submit_password"
           phx-trigger-action={@trigger_submit}
+          class="space-y-3"
         >
           <.input
-            readonly={!!@current_scope}
+            readonly={!!(@current_scope && @current_scope.user)}
             field={f[:email]}
             type="email"
             label="Email"
             autocomplete="username"
             spellcheck="false"
             required
+            phx-mounted={JS.focus()}
           />
           <.input
             field={@form[:password]}
@@ -82,14 +53,53 @@ defmodule MuslimChatWeb.UserLive.Login do
             label="Password"
             autocomplete="current-password"
             spellcheck="false"
+            required
           />
-          <.button class="btn btn-primary w-full" name={@form[:remember_me].name} value="true">
-            Log in and stay logged in <span aria-hidden="true">→</span>
+          <.button class="w-full" name={@form[:remember_me].name} value="true">
+            Masuk dan Tetap Login <span aria-hidden="true">→</span>
           </.button>
-          <.button class="btn btn-primary btn-soft w-full mt-2">
-            Log in only this time
+          <.button variant="secondary" class="w-full">
+            Masuk Sesi Ini Saja
           </.button>
         </.form>
+
+        <div class="flex items-center gap-3 text-xs mc-text-muted">
+          <div class="h-px flex-1 bg-[var(--mc-border)]" />
+          <span>atau masuk via tautan email</span>
+          <div class="h-px flex-1 bg-[var(--mc-border)]" />
+        </div>
+
+        <.form
+          :let={f}
+          for={@form}
+          id="login_form_magic"
+          action={~p"/users/log-in"}
+          phx-submit="submit_magic"
+          class="space-y-3"
+        >
+          <.input
+            readonly={!!(@current_scope && @current_scope.user)}
+            field={f[:email]}
+            type="email"
+            label="Email untuk Magic Link"
+            autocomplete="username"
+            spellcheck="false"
+            required
+          />
+          <.button variant="secondary" class="w-full">
+            Log in with email <span aria-hidden="true">→</span>
+          </.button>
+        </.form>
+
+        <div
+          :if={local_mail_adapter?()}
+          class="rounded-xl border mc-border mc-surface-2 p-3 text-xs mc-text-muted"
+        >
+          Mode development aktif. Email magic link lokal dapat dilihat di <.link
+            href="/dev/mailbox"
+            class="mc-mint underline"
+          >/dev/mailbox</.link>.
+        </div>
       </div>
     </Layouts.app>
     """

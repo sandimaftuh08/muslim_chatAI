@@ -3,6 +3,9 @@ defmodule MuslimChatWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Peace of mind from prototype to production"
+    response = html_response(conn, 200)
+    assert response =~ "MUSLIM"
+    assert response =~ "Belajar Islam Lebih Mudah dengan"
+    assert response =~ "Mulai Bertanya"
   end
 end

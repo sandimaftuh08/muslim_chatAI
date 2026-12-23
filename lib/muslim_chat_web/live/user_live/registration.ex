@@ -8,33 +8,60 @@ defmodule MuslimChatWeb.UserLive.Registration do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-sm">
-        <div class="text-center">
+      <div class="mx-auto max-w-md rounded-2xl border mc-border mc-surface p-6 sm:p-8 shadow-xl space-y-6">
+        <div class="text-center space-y-3">
+          <div class="flex justify-center">
+            <.brand_logo size="md" show_tagline={true} />
+          </div>
           <.header>
-            Register for an account
+            Daftar Akun MUSLIM CHAT
             <:subtitle>
-              Already registered?
-              <.link navigate={~p"/users/log-in"} class="font-semibold text-brand hover:underline">
-                Log in
+              Sudah punya akun?
+              <.link navigate={~p"/users/log-in"} class="font-semibold mc-mint hover:underline">
+                Masuk sekarang
               </.link>
-              to your account now.
             </:subtitle>
           </.header>
         </div>
 
-        <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
+        <.form
+          for={@form}
+          id="registration_form"
+          phx-submit="save"
+          phx-change="validate"
+          class="space-y-3"
+        >
           <.input
-            field={@form[:email]}
-            type="email"
-            label="Email"
-            autocomplete="username"
-            spellcheck="false"
+            field={@form[:name]}
+            type="text"
+            label="Nama Lengkap"
+            placeholder="Contoh: Ahmad Fauzan"
+            autocomplete="name"
             required
             phx-mounted={JS.focus()}
           />
 
-          <.button phx-disable-with="Creating account..." class="btn btn-primary w-full">
-            Create an account
+          <.input
+            field={@form[:email]}
+            type="email"
+            label="Email"
+            placeholder="nama@contoh.com"
+            autocomplete="username"
+            spellcheck="false"
+            required
+          />
+
+          <.input
+            field={@form[:password]}
+            type="password"
+            label="Password (minimal 8 karakter)"
+            autocomplete="new-password"
+            spellcheck="false"
+            required
+          />
+
+          <.button phx-disable-with="Mendaftarkan akun..." class="w-full mt-2">
+            Buat Akun
           </.button>
         </.form>
       </div>
@@ -49,26 +76,20 @@ defmodule MuslimChatWeb.UserLive.Registration do
   end
 
   def mount(_params, _session, socket) do
-    changeset = Accounts.change_user_email(%User{}, %{}, validate_unique: false)
+    changeset = Accounts.change_user_registration(%User{}, %{}, validate_unique: false)
 
     {:ok, assign_form(socket, changeset), temporary_assigns: [form: nil]}
   end
 
   @impl true
   def handle_event("save", %{"user" => user_params}, socket) do
-    case Accounts.register_user(user_params) do
+    case Accounts.register_user_with_password(user_params) do
       {:ok, user} ->
-        {:ok, _} =
-          Accounts.deliver_login_instructions(
-            user,
-            &url(~p"/users/log-in/#{&1}")
-          )
-
         {:noreply,
          socket
          |> put_flash(
            :info,
-           "An email was sent to #{user.email}, please access it to confirm your account."
+           "Akun #{user.email} berhasil dibuat. Silakan masuk menggunakan email dan password Anda."
          )
          |> push_navigate(to: ~p"/users/log-in")}
 
@@ -78,7 +99,12 @@ defmodule MuslimChatWeb.UserLive.Registration do
   end
 
   def handle_event("validate", %{"user" => user_params}, socket) do
-    changeset = Accounts.change_user_email(%User{}, user_params, validate_unique: false)
+    changeset =
+      Accounts.change_user_registration(%User{}, user_params,
+        validate_unique: false,
+        hash_password: false
+      )
+
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}
   end
 
